@@ -28,7 +28,7 @@ function fileCovered(files, relative) {
 test('manifest declares one standalone Host bundle with no client entry', () => {
   const manifest = readJson('package.json')
   assert.equal(manifest.name, 'dsh-github-workflow')
-  assert.equal(manifest.version, '0.1.0')
+  assert.equal(manifest.version, '0.2.0')
   assert.equal(manifest.type, 'module')
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(manifest.dsh.client, undefined, 'Host-only: no web client declaration')
@@ -81,6 +81,12 @@ test('the Host plugin keeps the prompt section, tool name and all actions', () =
   assert.match(source, /text: \(\) => WORKFLOW_PROMPT/)
   assert.match(source, /name: 'github_workflow'/)
   assert.match(source, /properties: RESULT_FIELDS/)
+  assert.match(source, /verify: args\.verify/)
+  assert.match(source, /packagePath: args\.package_path/)
+  assert.match(source, /tagPrefix: args\.tag_prefix/)
+  assert.match(source, /assets: args\.assets/)
+  assert.match(source, /memberPackages: args\.member_packages/)
+  assert.match(source, /targetCommit: args\.target_commit/)
   assert.deepEqual(
     [...RESULT_ACTIONS],
     ['precheck', 'create_issue', 'prepare_branch', 'open_pr', 'pr_status', 'merge_pr', 'close_issue', 'release'],
