@@ -40,8 +40,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/XiaoleC05/dsh-workbench.git",
-    "directory": "packages/github-workflow"
+    "url": "git+https://github.com/XiaoleC05/dsh-github-workflow.git"
   },
   "keywords": [
     "dsh",
